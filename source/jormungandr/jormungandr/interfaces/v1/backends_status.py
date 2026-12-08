@@ -52,8 +52,6 @@ class BackendsStatus(StatedResource):
                 if pt_planner_type == 'kraken' and not instance.enable_kraken:
                     continue
                 futures.append(pool.spawn(do, instance.name, pt_planner_type, pt_planner, req))
-
-            futures.append(pool.spawn(do, instance.name, None, instance, req))
         found_err = False
         status_code = 200
 
