@@ -49,6 +49,8 @@ class BackendsStatus(StatedResource):
         for key_region in regions:
             instance = i_manager.instances[key_region]
             for pt_planner_type, pt_planner in instance.get_all_pt_planners():
+                if pt_planner_type == 'kraken' and not instance.enable_kraken:
+                    continue
                 futures.append(pool.spawn(do, instance.name, pt_planner_type, pt_planner, req))
 
             futures.append(pool.spawn(do, instance.name, None, instance, req))
