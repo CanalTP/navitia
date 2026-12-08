@@ -134,7 +134,7 @@ class InstanceManager(object):
             individual_car_parking_provider=config.get('individual_car_parking_provider', []),
             timezone=config.get("timezone", "Europe/Paris"),
             same_journey_schedules_configuration=config.get("same_journey_schedules_configuration", None),
-            enable_kraken=config.get('enable_kraken', True)
+            enable_kraken=config.get('enable_kraken', True),
         )
 
         self.instances[instance.name] = instance
