@@ -177,6 +177,7 @@ class Instance(transient_socket.TransientSocket):
         individual_car_parking_provider=[],
         timezone=None,
         same_journey_schedules_configuration=None,
+        enable_kraken=True,
     ):
         super(Instance, self).__init__(
             name=name,
@@ -190,6 +191,7 @@ class Instance(transient_socket.TransientSocket):
         self.socket_path = zmq_socket
         self._scenario = None
         self._scenario_name = None
+        self.enable_kraken = enable_kraken
         self.lock = Lock()
         self.context = context
         self.name = name
