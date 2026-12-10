@@ -52,7 +52,7 @@ from importlib import import_module
 from jormungandr import cache, memory_cache, app, global_autocomplete
 from shapely import wkt, geometry
 from shapely.geos import PredicateError, ReadingError, TopologicalError
-from flask import g
+from flask import g, has_request_context
 import flask
 import pybreaker
 from jormungandr import georef, schedule, realtime_schedule, ptref, street_network, fallback_modes
@@ -400,9 +400,11 @@ class Instance(transient_socket.TransientSocket):
         return [a for a in global_autocomplete.values() if a.is_handling_stop_points()]
 
     def get_models(self):
-        if self.name not in g.instances_model:
-            g.instances_model[self.name] = self._get_models()
-        return g.instances_model[self.name]
+        if has_request_context():
+            if self.name not in g.instances_model:
+                g.instances_model[self.name] = self._get_models()
+            return g.instances_model[self.name]
+        return self._get_models()
 
     def __repr__(self):
         return 'instance.{}'.format(self.name)
