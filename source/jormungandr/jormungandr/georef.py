@@ -83,7 +83,7 @@ class Kraken(object):
         req.ptref.count = 1
         req.ptref.depth = 1
         req.disable_feedpublisher = True
-        res = self.instance.send_and_receive(req, request_id=request_id)
+        res = self.instance.get_backend("physical_modes", {}).send_and_receive(req, request_id=request_id)
         if res.physical_modes:
             return res.physical_modes[0]
         return None
@@ -169,7 +169,7 @@ class Kraken(object):
         req.ptref.depth = 0
         req.disable_feedpublisher = True
         req.ptref.filter = 'stop_area.uri = {uri}'.format(uri=stop_area_uri)
-        return self.instance.send_and_receive(req, request_id=request_id)
+        return self.instance.get_backend("stop_points", {}).send_and_receive(req, request_id=request_id)
 
     def get_stop_points_for_stop_area(self, uri, request_id):
         @memory_cache.memoize(
@@ -195,7 +195,7 @@ class Kraken(object):
         req.ptref.depth = depth
         req.disable_feedpublisher = True
         req.ptref.filter = 'stop_point.uri = {uri}'.format(uri=uri)
-        result = self.instance.send_and_receive(req, request_id=request_id)
+        result = self.instance.get_backend("stop_points", {}).send_and_receive(req, request_id=request_id)
         return result.stop_points
 
     def get_odt_stop_points(self, coord, request_id):
@@ -204,4 +204,4 @@ class Kraken(object):
         req.coord.lon = coord.lon
         req.coord.lat = coord.lat
         req.disable_feedpublisher = True
-        return self.instance.send_and_receive(req, request_id=request_id).stop_points
+        return self.instance.get_backend("stop_points", {}).send_and_receive(req, request_id=request_id).stop_points
