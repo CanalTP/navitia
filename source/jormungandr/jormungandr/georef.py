@@ -204,4 +204,6 @@ class Kraken(object):
         req.coord.lon = coord.lon
         req.coord.lat = coord.lat
         req.disable_feedpublisher = True
-        return self.instance.get_backend("stop_points", {}).send_and_receive(req, request_id=request_id).stop_points
+        return (
+            self.instance.get_backend("stop_points", {}).send_and_receive(req, request_id=request_id).stop_points
+        )
